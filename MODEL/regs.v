@@ -1,6 +1,6 @@
 module regs #(
-    parameter M = 8, # liczba rejestrow
-    parameter N = 16 # rozmiar rejestrow
+    parameter M = 8, // liczba rejestrow
+    parameter N = 16 // rozmiar rejestrow
 )(
     input  wire                 i_clk, //zegar
     input  wire                 i_rstn, //reset
