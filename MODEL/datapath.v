@@ -18,8 +18,8 @@ module datapath #(
 //deklaracja zmiennych pomocniczych
 wire [K-1:0] w_sdata;
 wire [K-1:0] w_tdata;
-reg  [K-1:0] w_arg0;
-reg  [K-1:0] w_arg1;
+reg signed [K-1:0] w_arg0;
+reg signed [K-1:0] w_arg1;
 
 
 regs #(
@@ -45,7 +45,7 @@ always @(*) begin
     case (i_isel)
         2'd0: begin
             w_arg0 = w_sdata;
-            w_arg1 = w_tdata
+            w_arg1 = w_tdata;
         end
         2'd1: begin
             w_arg0 = w_tdata;
