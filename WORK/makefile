@@ -1,6 +1,6 @@
-MODEL  = ../MODEL/alu.v
-BENCH  = ../BENCH/alu_tb.v
-SYNTHF = ../SYNTH/alu_synth.v
+MODEL  = ../MODEL/datapath.v ../MODEL/regs.v ../MODEL/alu.v
+BENCH  = ../BENCH/datapath_tb.v
+SYNTHF = ../SYNTH/datapath_synth.v
 
 .PHONY: all sim_model synth sim_synth waves clean
 
@@ -12,7 +12,7 @@ sim_model:
 
 synth:
 	mkdir -p ../SYNTH
-	yosys -l ../SYNTH/yosys.log -p "read_verilog $(MODEL); synth -top alu -flatten; opt_clean; stat; write_verilog -noattr $(SYNTHF)"
+	yosys -l ../SYNTH/yosys.log -p "read_verilog $(MODEL); hierarchy -check -top datapath; synth -top datapath -flatten; write_verilog -noattr $(SYNTHF)"
 
 sim_synth: $(SYNTHF)
 	iverilog -g2005 -o sim_synth.vvp $(BENCH) $(SYNTHF)
@@ -22,7 +22,7 @@ $(SYNTHF):
 	$(MAKE) synth
 
 waves:
-	gtkwave tb_alu.vcd &
+	gtkwave datapath_tb.vcd &
 
 clean:
 	rm -f *.vvp *.vcd
